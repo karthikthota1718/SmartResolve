@@ -1,0 +1,638 @@
+/* =========================================
+   SMARTRESOLVE CONTACT PAGE
+========================================= */
+
+.contact-page {
+    min-height: 100vh;
+    padding: 55px 6% 85px;
+    background: #f7f9ff;
+}
+
+
+/* =========================================
+   HERO SECTION
+========================================= */
+
+.contact-hero {
+    max-width: 1250px;
+    margin: 0 auto 55px;
+
+    display: grid;
+    grid-template-columns: 1fr 0.8fr;
+    align-items: center;
+    gap: 40px;
+}
+
+.contact-hero-content {
+    max-width: 600px;
+}
+
+.section-badge {
+    display: inline-block;
+    padding: 9px 17px;
+
+    background: #e9edff;
+    color: #5264d5;
+
+    border-radius: 30px;
+
+    font-size: 11px;
+    font-weight: 800;
+    letter-spacing: 1.5px;
+
+    margin-bottom: 22px;
+}
+
+.contact-hero-content h1 {
+    font-size: clamp(38px, 4.5vw, 56px);
+    line-height: 1.15;
+
+    color: #172554;
+    font-weight: 800;
+    letter-spacing: -1.5px;
+
+    margin-bottom: 20px;
+}
+
+.contact-hero-content h1 span {
+    display: block;
+    color: #5865d8;
+}
+
+.contact-hero-content p {
+    max-width: 500px;
+
+    color: #64748b;
+    font-size: 15px;
+    line-height: 1.9;
+}
+
+.contact-hero-image {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.contact-hero-image img {
+    width: 100%;
+    max-width: 350px;
+    max-height: 300px;
+    object-fit: contain;
+}
+
+
+/* =========================================
+   MAIN CONTENT LAYOUT
+========================================= */
+
+.contact-content {
+    max-width: 1250px;
+    margin: auto;
+
+    display: grid;
+    grid-template-columns: 1.05fr 0.95fr;
+    gap: 30px;
+
+    align-items: stretch;
+}
+
+
+/* =========================================
+   CONTACT FORM
+========================================= */
+
+.contact-form-card {
+    background: #ffffff;
+
+    padding: 38px;
+
+    border-radius: 22px;
+    border: 1px solid #e8ecf5;
+
+    box-shadow: 0 12px 40px rgba(35, 51, 110, 0.06);
+}
+
+.contact-form-heading {
+    display: flex;
+    align-items: center;
+    gap: 15px;
+
+    margin-bottom: 30px;
+}
+
+.contact-heading-icon {
+    width: 52px;
+    height: 52px;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: #edf0ff;
+    color: #5865d8;
+
+    border-radius: 14px;
+    font-size: 24px;
+}
+
+.contact-form-heading h2 {
+    font-size: 23px;
+    color: #172554;
+    font-weight: 800;
+
+    margin-bottom: 6px;
+}
+
+.contact-form-heading p {
+    color: #8792a8;
+    font-size: 13px;
+    margin: 0;
+}
+
+
+/* SUCCESS MESSAGE */
+
+.contact-success {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    padding: 13px 16px;
+    margin-bottom: 22px;
+
+    background: #e9fbf2;
+    color: #16834e;
+
+    border-radius: 10px;
+
+    font-size: 13px;
+    font-weight: 600;
+}
+
+.contact-success span {
+    font-size: 19px;
+}
+
+
+/* FORM FIELDS */
+
+.contact-form {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+.contact-field {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+}
+
+.contact-field label {
+    color: #334155;
+    font-size: 13px;
+    font-weight: 700;
+}
+
+.contact-field input,
+.contact-field textarea {
+    width: 100%;
+    padding: 14px 16px;
+
+    background: #f8faff;
+    border: 1px solid #e1e7f1;
+    border-radius: 11px;
+
+    color: #1e293b;
+    font-family: inherit;
+    font-size: 14px;
+
+    outline: none;
+    transition: 0.25s ease;
+}
+
+.contact-field input {
+    height: 51px;
+}
+
+.contact-field textarea {
+    min-height: 135px;
+    resize: vertical;
+}
+
+.contact-field input:focus,
+.contact-field textarea:focus {
+    background: #ffffff;
+    border-color: #6474e5;
+
+    box-shadow: 0 0 0 4px rgba(100, 116, 229, 0.09);
+}
+
+.contact-field input::placeholder,
+.contact-field textarea::placeholder {
+    color: #a0aabd;
+}
+
+
+/* VALIDATION ERRORS */
+
+.field-error {
+    color: #dc2626;
+    font-size: 12px;
+}
+
+
+/* SUBMIT BUTTON */
+
+.contact-submit-btn {
+    width: 100%;
+    min-height: 54px;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 12px;
+
+    border: none;
+    border-radius: 11px;
+
+    background: linear-gradient(135deg, #5365d9, #7055cf);
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    cursor: pointer;
+    transition: 0.3s ease;
+
+    box-shadow: 0 8px 20px rgba(83, 101, 217, 0.18);
+}
+
+.contact-submit-btn span {
+    font-size: 20px;
+    transition: transform 0.3s ease;
+}
+
+.contact-submit-btn:hover {
+    transform: translateY(-3px);
+
+    box-shadow: 0 12px 25px rgba(83, 101, 217, 0.25);
+}
+
+.contact-submit-btn:hover span {
+    transform: translateX(5px);
+}
+
+
+/* =========================================
+   COMPANY INFORMATION CARD
+========================================= */
+
+.contact-info-card {
+    position: relative;
+    overflow: hidden;
+
+    padding: 35px 36px;
+
+    display: flex;
+    flex-direction: column;
+
+    border-radius: 22px;
+
+    background: linear-gradient(
+        145deg,
+        #202e70,
+        #3546a3 65%,
+        #4855c5
+    );
+
+    color: #ffffff;
+
+    box-shadow: 0 15px 40px rgba(39, 53, 125, 0.16);
+}
+
+.contact-info-card::before {
+    content: "";
+
+    position: absolute;
+
+    width: 240px;
+    height: 240px;
+
+    border: 1px solid rgba(255,255,255,0.09);
+    border-radius: 50%;
+
+    top: -110px;
+    right: -90px;
+}
+
+.contact-info-card::after {
+    content: "";
+
+    position: absolute;
+
+    width: 170px;
+    height: 170px;
+
+    background: rgba(255,255,255,0.04);
+    border-radius: 50%;
+
+    bottom: -80px;
+    left: -70px;
+}
+
+
+/* ROBOT IMAGE */
+
+.contact-info-robot {
+    position: relative;
+    z-index: 1;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    margin-bottom: 20px;
+}
+
+.contact-info-robot img {
+    width: 100%;
+    max-width: 190px;
+    height: 160px;
+
+    object-fit: contain;
+}
+
+
+/* INFORMATION HEADING */
+
+.contact-info-badge {
+    width: fit-content;
+
+    padding: 8px 14px;
+
+    background: rgba(255,255,255,0.13);
+    border: 1px solid rgba(255,255,255,0.16);
+
+    border-radius: 30px;
+
+    color: #e0e7ff;
+
+    font-size: 10px;
+    font-weight: 800;
+    letter-spacing: 1.3px;
+
+    margin-bottom: 18px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.contact-info-card h2 {
+    color: #ffffff;
+
+    font-size: 29px;
+    line-height: 1.3;
+    font-weight: 800;
+
+    margin-bottom: 13px;
+
+    position: relative;
+    z-index: 1;
+}
+
+.contact-info-description {
+    color: #d3dcff;
+
+    font-size: 13px;
+    line-height: 1.8;
+
+    margin-bottom: 20px;
+
+    position: relative;
+    z-index: 1;
+}
+
+
+/* CONTACT DETAILS */
+
+.contact-info-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 15px;
+
+    padding: 18px 0;
+
+    border-bottom: 1px solid rgba(255,255,255,0.13);
+
+    position: relative;
+    z-index: 1;
+}
+
+.contact-info-icon {
+    width: 44px;
+    height: 44px;
+    flex-shrink: 0;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    background: rgba(255,255,255,0.13);
+    border-radius: 12px;
+
+    color: #ffffff;
+    font-size: 20px;
+}
+
+.contact-info-item h4 {
+    color: #ffffff;
+
+    font-size: 14px;
+    font-weight: 700;
+
+    margin: 2px 0 7px;
+}
+
+.contact-info-item a,
+.contact-info-item p {
+    color: #d7dfff;
+
+    font-size: 12px;
+    line-height: 1.8;
+
+    margin: 0;
+    text-decoration: none;
+
+    overflow-wrap: anywhere;
+}
+
+.contact-info-item a:hover {
+    color: #ffffff;
+    text-decoration: underline;
+}
+
+
+/* FOOTER */
+
+.contact-info-footer {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    margin-top: auto;
+    padding-top: 25px;
+
+    color: #e0e7ff;
+    font-size: 12px;
+    font-weight: 600;
+
+    position: relative;
+    z-index: 1;
+}
+
+.contact-info-footer span {
+    color: #4ade80;
+    font-size: 12px;
+}
+
+
+/* =========================================
+   TABLET RESPONSIVE
+========================================= */
+
+@media (max-width: 950px) {
+
+    .contact-page {
+        padding: 45px 5% 65px;
+    }
+
+    .contact-form-card {
+        padding: 28px;
+    }
+
+    .contact-info-card {
+        padding: 28px;
+    }
+
+    .contact-info-card h2 {
+        font-size: 25px;
+    }
+
+}
+
+
+/* =========================================
+   MOBILE RESPONSIVE
+========================================= */
+
+@media (max-width: 750px) {
+
+    .contact-page {
+        padding: 35px 5% 55px;
+    }
+
+    .contact-hero {
+        grid-template-columns: 1fr;
+        text-align: center;
+        gap: 15px;
+        margin-bottom: 35px;
+    }
+
+    .contact-hero-content {
+        margin: auto;
+    }
+
+    .contact-hero-content h1 {
+        font-size: 39px;
+    }
+
+    .contact-hero-content p {
+        margin: auto;
+        font-size: 14px;
+    }
+
+    .contact-hero-image img {
+        max-width: 260px;
+        max-height: 230px;
+    }
+
+    .contact-content {
+        grid-template-columns: 1fr;
+        gap: 22px;
+    }
+
+    /* COMPANY INFORMATION FIRST ON MOBILE */
+
+    .contact-info-card {
+        order: 1;
+    }
+
+    /* CONTACT FORM BELOW */
+
+    .contact-form-card {
+        order: 2;
+    }
+
+    .contact-info-robot img {
+        max-width: 165px;
+        height: 140px;
+    }
+
+}
+
+
+/* =========================================
+   SMALL MOBILE
+========================================= */
+
+@media (max-width: 480px) {
+
+    .contact-page {
+        padding: 25px 4% 45px;
+    }
+
+    .contact-hero-content h1 {
+        font-size: 33px;
+    }
+
+    .contact-hero-content p {
+        font-size: 13px;
+    }
+
+    .contact-hero-image img {
+        max-width: 220px;
+    }
+
+    .contact-form-card,
+    .contact-info-card {
+        padding: 23px 19px;
+        border-radius: 18px;
+    }
+
+    .contact-form-heading h2 {
+        font-size: 19px;
+    }
+
+    .contact-form-heading p {
+        font-size: 11px;
+    }
+
+    .contact-info-card h2 {
+        font-size: 23px;
+    }
+
+    .contact-info-description {
+        font-size: 12px;
+    }
+
+    .contact-field input {
+        height: 48px;
+    }
+
+    .contact-field textarea {
+        min-height: 115px;
+    }
+
+}

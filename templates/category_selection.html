@@ -1,0 +1,202 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Choose Category | SmartResolve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/category.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="category-page">
+
+    <div class="category-main-layout">
+
+        <!-- LEFT SIDE: ROBOT + HERO CONTENT -->
+        <div class="category-hero">
+
+            <div class="category-hero-image">
+
+                <div class="robot-glow"></div>
+
+                <img
+                    src="{% static 'images/robot-complaint.png' %}"
+                    alt="SmartResolve Assistant"
+                    class="category-robot"
+                >
+
+                <div class="floating-card">
+                    <span class="floating-icon">✦</span>
+                    <div>
+                        <strong>Smart Assistance</strong>
+                        <small>We're here to help you</small>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="category-hero-content">
+
+                <span class="section-label">
+                    <span class="label-dot"></span>
+                    COMPLAINT CENTER
+                </span>
+
+                <h1>
+                    What can we
+                    <span>help you with?</span>
+                </h1>
+
+                <p>
+                    Every problem deserves a solution.
+                    Choose the appropriate complaint category
+                    and let SmartResolve guide you through
+                    a simple and transparent resolution process.
+                </p>
+
+                <div class="trust-indicators">
+
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        <span>Easy Submission</span>
+                    </div>
+
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        <span>Quick Tracking</span>
+                    </div>
+
+                    <div class="trust-item">
+                        <span class="trust-icon">✓</span>
+                        <span>Reliable Support</span>
+                    </div>
+
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: CATEGORY SELECTION -->
+        <div class="category-selection">
+
+            <div class="category-heading">
+
+                <span class="category-subtitle">
+                    FIND YOUR SOLUTION
+                </span>
+
+                <h2>
+                    Select a Complaint
+                    <span>Category</span>
+                </h2>
+
+                <p>
+                    Choose the category that best matches your issue.
+                </p>
+
+            </div>
+
+
+            <div class="category-grid">
+
+                <a href="/submit/?category=Technical" class="category-card">
+                    <span class="category-icon">💻</span>
+                    <span class="category-name">Technical</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="/submit/?category=Billing" class="category-card">
+                    <span class="category-icon">💳</span>
+                    <span class="category-name">Billing</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="/submit/?category=Service" class="category-card">
+                    <span class="category-icon">🛠️</span>
+                    <span class="category-name">Service</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="/submit/?category=Public" class="category-card">
+                    <span class="category-icon">🏛️</span>
+                    <span class="category-name">Public</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="/submit/?category=Academic" class="category-card">
+                    <span class="category-icon">🎓</span>
+                    <span class="category-name">Academic</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="/submit/?category=Police" class="category-card">
+                    <span class="category-icon">👮</span>
+                    <span class="category-name">Police</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="/submit/?category=Municipal" class="category-card">
+                    <span class="category-icon">🏙️</span>
+                    <span class="category-name">Municipal</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="/submit/?category=Electricity" class="category-card">
+                    <span class="category-icon">⚡</span>
+                    <span class="category-name">Electricity</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="/submit/?category=Transport" class="category-card">
+                    <span class="category-icon">🚌</span>
+                    <span class="category-name">Transport</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="/submit/?category=Cyber Crime" class="category-card">
+                    <span class="category-icon">🔐</span>
+                    <span class="category-name">Cyber Crime</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="/submit/?category=Healthcare" class="category-card">
+                    <span class="category-icon">🏥</span>
+                    <span class="category-name">Healthcare</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+                <a href="/submit/?category=Education" class="category-card">
+                    <span class="category-icon">📚</span>
+                    <span class="category-name">Education</span>
+                    <span class="category-arrow">↗</span>
+                </a>
+
+            </div>
+
+
+            <!-- CONTACT SUPPORT -->
+            <div class="category-help">
+
+                <div class="help-icon">💬</div>
+
+                <div class="help-content">
+                    <strong>Need Help Choosing?</strong>
+                    <p>Our support team is ready to assist you.</p>
+                </div>
+
+                <a href="{% url 'contact' %}" class="help-link">
+                    Contact Us <span>→</span>
+                </a>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}

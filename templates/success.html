@@ -1,0 +1,155 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Complaint Submitted | SmartResolve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/success.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="success-page">
+
+    <div class="success-background-shape shape-one"></div>
+    <div class="success-background-shape shape-two"></div>
+
+    <div class="success-card">
+
+        <!-- LEFT: ROBOT -->
+        <div class="success-visual">
+
+            <div class="success-image-glow"></div>
+
+            <img
+                src="{% static 'images/robot-resolved.png' %}"
+                alt="SmartResolve complaint success assistant"
+                class="success-robot"
+            >
+
+            <div class="success-floating-card">
+                <span class="floating-check">✓</span>
+                <div>
+                    <strong>Successfully Registered</strong>
+                    <small>Your complaint is in our system</small>
+                </div>
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT: CONTENT -->
+        <div class="success-content">
+
+            <div class="success-badge">
+                <span class="success-check">✓</span>
+                Submission Successful
+            </div>
+
+            <h1>
+                Your Complaint Has Been
+                <span>Submitted!</span>
+            </h1>
+
+            <p class="success-subtitle">
+                Thank you for bringing this issue to our attention.
+                Your complaint has been successfully registered.
+            </p>
+
+
+            <!-- TRACKING ID -->
+            <div class="tracking-container">
+
+                <div class="tracking-top">
+                    <span class="tracking-label">
+                        YOUR COMPLAINT TRACKING ID
+                    </span>
+
+                    <span class="tracking-status">
+                        ● Registered
+                    </span>
+                </div>
+
+                <div class="tracking-box">
+
+                    <strong id="tracking-id">
+                        {{ complaint.complaint_id }}
+                    </strong>
+
+                    <button
+                        type="button"
+                        class="copy-tracking-btn"
+                        onclick="copyTrackingId()"
+                        aria-label="Copy tracking ID"
+                    >
+                        <span class="copy-icon">▢</span>
+                        <span class="copy-text">Copy</span>
+                    </button>
+
+                </div>
+
+                <p class="tracking-note">
+                    Keep this ID safe. You will need it to track your complaint.
+                </p>
+
+            </div>
+
+
+            <!-- ACTION BUTTONS -->
+            <div class="success-actions">
+
+                <a href="{% url 'track' %}" class="success-btn">
+                    Track My Complaint
+                    <span>→</span>
+                </a>
+
+                <a href="{% url 'home' %}" class="success-home-btn">
+                    Back to Home
+                </a>
+
+            </div>
+
+            <div class="success-footer-note">
+                <span>🔒</span>
+                Your complaint information is securely registered.
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+
+<script>
+function copyTrackingId() {
+
+    const trackingElement = document.getElementById("tracking-id");
+    const button = document.querySelector(".copy-tracking-btn");
+    const copyText = button.querySelector(".copy-text");
+
+    const trackingId = trackingElement.innerText.trim();
+
+    navigator.clipboard.writeText(trackingId)
+        .then(() => {
+
+            copyText.innerText = "Copied!";
+            button.classList.add("copied");
+
+            setTimeout(() => {
+                copyText.innerText = "Copy";
+                button.classList.remove("copied");
+            }, 2000);
+
+        })
+        .catch(() => {
+
+            alert(
+                "Unable to copy. Please copy your Tracking ID manually."
+            );
+
+        });
+}
+</script>
+
+{% endblock %}

@@ -1,0 +1,221 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Track Complaint | SmartResolve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/tracking.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="track-page">
+
+    <div class="track-layout">
+
+        <!-- LEFT: ROBOT IMAGE -->
+        <div class="track-hero-image">
+
+            <div class="track-image-glow"></div>
+
+            <img
+                src="{% static 'images/robot-tracking.png' %}"
+                alt="SmartResolve tracking assistant"
+            >
+
+            <div class="tracking-floating-card">
+
+                <span class="tracking-floating-icon">✓</span>
+
+                <div>
+                    <strong>Stay Updated</strong>
+                    <small>Your complaint matters</small>
+                </div>
+
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT: TRACKING CONTENT -->
+        <div class="track-right">
+
+            <div class="track-hero-content">
+
+                <span class="section-badge">
+                    <span></span>
+                    COMPLAINT TRACKING
+                </span>
+
+                <h1>
+                    Track Your
+                    <span>Complaint</span>
+                </h1>
+
+                <p>
+                    Stay informed about your complaint.
+                    Enter your Complaint ID to check its latest status
+                    and follow its progress.
+                </p>
+
+                <div class="track-trust">
+                    <span>✓ Real-time status visibility</span>
+                    <span>✓ Easy complaint lookup</span>
+                </div>
+
+            </div>
+
+
+            <!-- TRACKING CARD -->
+            <div class="track-card">
+
+                <div class="track-card-heading">
+
+                    <div class="track-icon">🔎</div>
+
+                    <span class="track-mini-label">
+                        COMPLAINT LOOKUP
+                    </span>
+
+                    <h2>Find Your Complaint</h2>
+
+                    <p>
+                        Enter the Complaint ID received after submission.
+                    </p>
+
+                </div>
+
+
+                <!-- SEARCH FORM -->
+                <form
+                    method="GET"
+                    action="{% url 'track' %}"
+                    class="track-form"
+                >
+
+                    <div class="track-input-group">
+
+                        <label for="complaint-id">
+                            Complaint ID
+                        </label>
+
+                        <input
+                            type="text"
+                            id="complaint-id"
+                            name="complaint_id"
+                            placeholder="e.g. CMP-AB1234"
+                            value="{{ request.GET.complaint_id }}"
+                            required
+                        >
+
+                    </div>
+
+                    <button type="submit" class="track-btn">
+                        Track Complaint
+                        <span>→</span>
+                    </button>
+
+                </form>
+
+
+                <!-- COMPLAINT RESULT -->
+                {% if complaint %}
+
+                <div class="status-card">
+
+                    <div class="status-card-heading">
+
+                        <div class="status-heading-icon">✓</div>
+
+                        <div>
+                            <h3>Complaint Details</h3>
+                            <p>Your complaint information</p>
+                        </div>
+
+                    </div>
+
+
+                    <div class="status-row">
+
+                        <span class="status-label">
+                            Complaint ID
+                        </span>
+
+                        <span class="status-value complaint-id-value">
+                            {{ complaint.complaint_id }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="status-row">
+
+                        <span class="status-label">
+                            Current Status
+                        </span>
+
+                        <span class="status-badge
+                            {% if complaint.status == 'Pending' %}
+                                pending
+                            {% elif complaint.status == 'In Progress' %}
+                                progress
+                            {% elif complaint.status == 'Resolved' %}
+                                resolved
+                            {% else %}
+                                rejected
+                            {% endif %}
+                        ">
+                            {{ complaint.status }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="status-row">
+
+                        <span class="status-label">
+                            Submitted On
+                        </span>
+
+                        <span class="status-value">
+                            {{ complaint.created_at }}
+                        </span>
+
+                    </div>
+
+
+                    <div class="status-footer">
+                        <span>✓</span>
+                        Your complaint information is available.
+                    </div>
+
+                </div>
+
+                {% endif %}
+
+            </div>
+
+        </div>
+
+    </div>
+
+
+    <!-- SUPPORT SECTION -->
+    <div class="track-help">
+
+        <div class="track-help-icon">?</div>
+
+        <div class="track-help-content">
+            <h3>Need assistance?</h3>
+            <p>Our support team is ready to help you.</p>
+        </div>
+
+        <a href="{% url 'contact' %}">
+            Contact Support <span>→</span>
+        </a>
+
+    </div>
+
+</section>
+
+{% endblock %}

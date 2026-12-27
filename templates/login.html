@@ -1,0 +1,167 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block title %}Login | SmartResolve{% endblock %}
+
+{% block extra_css %}
+<link rel="stylesheet" href="{% static 'css/login.css' %}">
+{% endblock %}
+
+{% block content %}
+
+<section class="login-page">
+
+    <div class="login-container">
+
+        <!-- LEFT SIDE: BRAND SECTION -->
+
+        <div class="login-brand-section">
+
+            <div class="login-brand-content">
+
+                <span class="login-badge">
+                    WELCOME TO SMARTRESOLVE
+                </span>
+
+                <h1>
+                    Your Voice.
+                    <span>Your Solution.</span>
+                </h1>
+
+                <p>
+                    Sign in to your SmartResolve account and take control
+                    of your complaints. Track progress, get updates and
+                    stay connected with our support team.
+                </p>
+
+            </div>
+
+
+            <div class="login-robot">
+
+                <img
+                    src="{% static 'images/robot-main.png' %}"
+                    alt="SmartResolve Assistant"
+                >
+
+            </div>
+
+
+            <div class="login-brand-footer">
+                <span>●</span>
+                Making complaint resolution simpler and smarter.
+            </div>
+
+        </div>
+
+
+        <!-- RIGHT SIDE: LOGIN FORM -->
+
+        <div class="login-form-section">
+
+            <div class="login-form-card">
+
+                <div class="login-form-heading">
+
+                    <span class="login-form-icon">↗</span>
+
+                    <h2>Welcome Back!</h2>
+
+                    <p>
+                        Login to continue to your account.
+                    </p>
+
+                </div>
+
+
+                <form method="POST" class="login-form">
+
+                    {% csrf_token %}
+
+
+                    <!-- USERNAME -->
+
+                    <div class="login-field">
+
+                        <label for="{{ form.username.id_for_label }}">
+                            Username
+                        </label>
+
+                        {{ form.username }}
+
+                        {% if form.username.errors %}
+                            <div class="login-error">
+                                {{ form.username.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    <!-- PASSWORD -->
+
+                    <div class="login-field">
+
+                        <label for="{{ form.password.id_for_label }}">
+                            Password
+                        </label>
+
+                        {{ form.password }}
+
+                        {% if form.password.errors %}
+                            <div class="login-error">
+                                {{ form.password.errors }}
+                            </div>
+                        {% endif %}
+
+                    </div>
+
+
+                    {% if form.non_field_errors %}
+                        <div class="login-error login-general-error">
+                            {{ form.non_field_errors }}
+                        </div>
+                    {% endif %}
+
+
+                    <button type="submit" class="login-submit-btn">
+
+                        Login to Account
+
+                        <span>→</span>
+
+                    </button>
+
+                </form>
+
+
+                <div class="login-register-link">
+
+                    <p>
+                        Don't have an account?
+
+                        <a href="{% url 'register' %}">
+                            Create Account
+                        </a>
+                    </p>
+
+                </div>
+
+
+                <div class="login-security-note">
+
+                    <span>🔒</span>
+
+                    Your account information is securely protected.
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </div>
+
+</section>
+
+{% endblock %}
