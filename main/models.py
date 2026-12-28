@@ -54,23 +54,31 @@ class Complaint(models.Model):
         # Check if new object
         is_new = self.pk is None
 
+        # Get old status before saving
+        old_status = None
+
+        if not is_new:
+            old_status = Complaint.objects.filter(
+                pk=self.pk
+            ).values_list('status', flat=True).first()
+
         # Generate complaint tracking ID
         if not self.complaint_id:
             self.complaint_id = "CMP-" + str(uuid.uuid4().hex[:6]).upper()
 
         # Auto-create location from latitude & longitude
-        if self.latitude and self.longitude:
+        if self.latitude is not None and self.longitude is not None:
             self.location = f"{self.latitude}, {self.longitude}"
 
+        # Save complaint
         super().save(*args, **kwargs)
 
-        # Send email only if status changed (not on create)
-        if not is_new:
-            old = Complaint.objects.get(pk=self.pk)
-            if old.status != self.status:
-                send_mail(
-                    subject="Complaint Status Updated",
-                    message=f"""
+        # Send email only if status changed (not on creation)
+        if not is_new and old_status != self.status and self.user.email:
+
+            send_mail(
+                subject="Complaint Status Updated",
+                message=f"""
 Dear {self.user.username},
 
 Your complaint ({self.complaint_id}) status has been updated.
@@ -80,11 +88,10 @@ New Status: {self.status}
 Thank you,
 Smart Digital Complaint System
 """,
-                    from_email=settings.EMAIL_HOST_USER,
-                    recipient_list=[self.user.email],
-                    fail_silently=True,
-                )
+                from_email=settings.EMAIL_HOST_USER,
+                recipient_list=[self.user.email],
+                fail_silently=False,
+            )
 
     def __str__(self):
         return self.complaint_id
-        

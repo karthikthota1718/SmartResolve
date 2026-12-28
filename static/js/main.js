@@ -84,3 +84,15 @@ document.addEventListener("DOMContentLoaded", function () {
     });
 
 });
+// =====================================
+// SMARTRESOLVE - BROWSER HISTORY SECURITY
+// =====================================
+
+window.addEventListener("pageshow", function (event) {
+
+    // Detect page restored from browser back/forward cache
+    if (event.persisted) {
+        window.location.reload();
+    }
+
+});
